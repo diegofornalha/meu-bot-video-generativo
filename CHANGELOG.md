@@ -1,7 +1,17 @@
 # Changelog do Vídeo generativo
 
-Mesmo formato do CHANGELOG.md da raiz (o do Vídeo cartoon). A versão vale aqui, no `modulos.json` (módulo
-`video-generativo`) e na marca `video-generativo-v<versão>` do git.
+A versão vale aqui, no `modulos.json` (módulo `video-generativo`) e na marca `video-generativo-v<versão>` do git. Até a 0.5.0 o módulo
+morava no repositório [meu-bot-video](https://github.com/diegofornalha/meu-bot-video), em `generativo/`.
+
+## 0.5.1 — 2026-12-13
+
+### Mudou
+- **Repositório próprio**: o Vídeo generativo passa a morar em `diegofornalha/meu-bot-video-generativo` e se instala colando o link em
+  Módulos › Meus módulos. O id (`video-generativo`), a porta (8869) e a pasta dos dados (`~/.local/share/meu-bot-video/generativo`)
+  são os mesmos: os projetos de antes continuam lá.
+- Para testar sem tocar no Estúdio de verdade, os scripts aceitam `PORTA_DE_TESTE` (outra porta) e `MODULO_DADOS` (outra
+  pasta de dados) e `GENERATIVO_SEM_BAIXAR=1` (não baixa nada ao ligar).
+- O resumo do produto que o agente lê (`docs/produto.md`) vem junto no repositório.
 
 ## 0.5.0 — 2026-12-09
 
