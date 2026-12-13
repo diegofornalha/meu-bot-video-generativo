@@ -3,6 +3,13 @@
 A versão vale aqui, no `modulos.json` (módulo `video-generativo`) e na marca `video-generativo-v<versão>` do git. Até a 0.5.0 o módulo
 morava no repositório [meu-bot-video](https://github.com/diegofornalha/meu-bot-video), em `generativo/`.
 
+## 0.5.2 — 2026-12-13
+
+### Corrigido
+- Com um atalho (link simbólico) no caminho do módulo, o instalador não baixava as bibliotecas dos motores e o teste
+  não dizia o que faltava: o `fontes.mjs` não se reconhecia como o arquivo rodado (no macOS, `/var` aponta para
+  `/private/var`). Agora compara os caminhos reais. O mesmo vale para `node quadro.mjs` e `pilha-py.mjs`.
+
 ## 0.5.1 — 2026-12-13
 
 ### Mudou

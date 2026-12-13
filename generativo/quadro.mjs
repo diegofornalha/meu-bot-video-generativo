@@ -2,6 +2,7 @@
 // que o Estúdio põe lá:   node foto.mjs --folha 6   |   node foto.mjs --t 2.5   |   node foto.mjs --t 0,4.5,11
 // Imprime as medidas de cada foto e os erros da página; sai com código 3 se a cena deu erro.
 import fs from 'node:fs'; import path from 'node:path';
+import { rodandoDireto } from './fontes.mjs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fotografar, problemasDasFotos, acertaCfg } from './render.mjs';
@@ -54,4 +55,4 @@ async function main() {
   process.exit(r.erros.length ? 3 : 0);
 }
 
-if (process.argv[1] && (process.argv[1] === fileURLToPath(import.meta.url) || process.env.MBV_FOTO === '1')) main().catch(e => { console.log(`ERRO: ${e.message}`); process.exit(2); });
+if (process.argv[1] && (rodandoDireto(import.meta.url) || process.env.MBV_FOTO === '1')) main().catch(e => { console.log(`ERRO: ${e.message}`); process.exit(2); });

@@ -256,3 +256,20 @@ test('motor pilha: o palco é o pilha.html; a conferência reprova o vídeo sem 
   assert.match(problemasDasFotos([foto(0, false), foto(0, false)]).join(' '), /nenhuma pilha/);
   assert.deepEqual(problemasDasFotos([foto(3, false), foto(3, false)]), []);
 });
+
+test('fontes.mjs roda direto mesmo com um atalho no caminho (o /var do macOS aponta para /private/var)', async () => {
+  const { rodandoDireto } = await import('./fontes.mjs');
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path'), { spawnSync } = await import('node:child_process');
+  const { fileURLToPath, pathToFileURL } = await import('node:url');
+  const aqui = path.dirname(fileURLToPath(import.meta.url));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'atalho '));
+  try {
+    const atalho = path.join(tmp, 'por-atalho'); fs.symlinkSync(aqui, atalho, 'dir');
+    const pelo = path.join(atalho, 'fontes.mjs');
+    assert.equal(rodandoDireto(pathToFileURL(path.join(aqui, 'fontes.mjs')).href, pelo), true, 'o mesmo arquivo por um atalho');
+    assert.equal(rodandoDireto(pathToFileURL(path.join(aqui, 'fontes.mjs')).href, path.join(aqui, 'motores.mjs')), false, 'outro arquivo');
+    assert.equal(rodandoDireto(pathToFileURL(path.join(aqui, 'fontes.mjs')).href, undefined), false, 'sem argv');
+    const r = spawnSync(process.execPath, [pelo, '--estado'], { encoding: 'utf8', env: { ...process.env, MEU_BOT_VIDEO_DADOS: path.join(tmp, 'dados') } });
+    assert.match(r.stdout, /^three=falta$/m, 'node <atalho>/fontes.mjs --estado responde: ' + r.stdout + r.stderr);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});

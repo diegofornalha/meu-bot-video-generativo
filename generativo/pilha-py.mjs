@@ -7,7 +7,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { pastaDe, pythonDaPilha, tem } from './fontes.mjs';
+import { pastaDe, pythonDaPilha, tem, rodandoDireto } from './fontes.mjs';
 
 /** O comando do fatiador da skill com os argumentos dados: [python, [script, ...args]]. */
 export const comandoDoFatiador = (args, env = process.env) => [pythonDaPilha(env), [path.join(pastaDe('sprite-stacking', env), 'scripts', 'views_to_slices.py'), ...args]];
@@ -34,4 +34,4 @@ function main(modo) {
 }
 
 if (process.env.MBV_PILHA === 'py' || process.env.MBV_PILHA === 'fatiar') main(process.env.MBV_PILHA);
-else if (process.argv[1] === fileURLToPath(import.meta.url)) { console.log('use pelos arquivos py.mjs e fatiar.mjs da pasta da cena'); process.exit(2); }
+else if (rodandoDireto(import.meta.url)) { console.log('use pelos arquivos py.mjs e fatiar.mjs da pasta da cena'); process.exit(2); }

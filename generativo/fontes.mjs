@@ -38,6 +38,12 @@ export const FONTES = {
 };
 
 const casa = p => p.replace(/^~/, os.homedir());
+/** O arquivo `url` é o que o node rodou (node arquivo.mjs)? Compara os caminhos reais: com um atalho no caminho (o /var
+ *  do macOS aponta para /private/var), o argv e o import.meta.url diferem e a comparação direta dava falso. */
+export function rodandoDireto(url, argv1 = process.argv[1]) {
+  if (!argv1) return false;
+  try { return fs.realpathSync(argv1) === fs.realpathSync(fileURLToPath(url)); } catch { return false; }
+}
 export const pastaDeDados = (env = process.env) => path.join(casa(env.MEU_BOT_VIDEO_DADOS || '~/.local/share/meu-bot-video'), 'generativo');
 export const pastaDasFontes = (env = process.env) => path.join(pastaDeDados(env), 'fontes');
 /** A pasta de uma fonte nesta versão (three-0.187.0, spark-2.4.0, pixelcore-0.2.0). */
@@ -106,7 +112,7 @@ export async function baixar(nome, { env = process.env, log = () => {} } = {}) {
 
 export async function baixarTudo(opcoes = {}) { const erros = []; for (const n of Object.keys(FONTES)) { if (FONTES[n].sobDemanda) continue; try { await baixar(n, opcoes); } catch (e) { erros.push(e.message); } } return erros; }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (rodandoDireto(import.meta.url)) {
   if (!process.argv.includes('--estado')) { const erros = await baixarTudo({ log: l => console.log(l) }); for (const e of erros) console.log(`aviso: ${e}`); }
   for (const [k, f] of Object.entries(estado())) console.log(`${k}=${f.instalado ? f.versao : 'falta'}`);
 }
