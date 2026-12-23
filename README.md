@@ -3,7 +3,7 @@
 O **Vídeo generativo** do [meu-bot](https://github.com/diegofornalha/meu-bot): um vídeo a partir de uma frase, gerado
 por código em oito motores: Three.js + 3DGS (cena 3D de gaussian splats), ASCII (a cena redesenhada em caracteres),
 pixel art (skill pixelcore), Combinado (a mesma cena passando por splats, ASCII e pixels), Sprite stacking (objetos em
-pixel art que giram em falso 3D), Corte 3D (uma coisa aberta ao meio, camada por camada) e três que contam histórias com mapa: Mapa animado, Linha do tempo e Mapa em quadrinhos. O agente escreve a cena olhando fotos dela, o Estúdio confere, renderiza e entrega o
+pixel art que giram em falso 3D), Corte 3D (uma coisa aberta ao meio, camada por camada), Fachada que se abre (um prédio ou navio, andar por andar) e três que contam histórias com mapa: Mapa animado, Linha do tempo e Mapa em quadrinhos. O agente escreve a cena olhando fotos dela, o Estúdio confere, renderiza e entrega o
 MP4.
 
 Módulo `video-generativo`, página **Estúdio generativo** em `127.0.0.1:8869`. Antes morava em `generativo/` do
@@ -68,6 +68,7 @@ generativo/               o Estúdio: server.mjs, motores, render pelo Chrome, f
   CONTRATO.md             o que a cena.js tem de exportar (3dgs, ascii, misto)
   CONTRATO-PILHA.md       o contrato do motor Sprite stacking
   CONTRATO-CORTE.md       o contrato do motor Corte 3D (guia adaptado do Astra Animation Playbook, MIT)
+  CONTRATO-ABRE.md        o contrato do motor Fachada que se abre (guia adaptado do kit de zeshflow, MIT)
   CONTRATO-MAPA.md        o contrato do motor Mapa animado (uma história num mapa de satélite)
   CONTRATO-LINHA.md       o contrato do motor Linha do tempo
   CONTRATO-ILHA.md        o contrato do motor Mapa em quadrinhos
