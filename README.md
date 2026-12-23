@@ -1,9 +1,9 @@
 # meu-bot-video-generativo
 
 O **Vídeo generativo** do [meu-bot](https://github.com/diegofornalha/meu-bot): um vídeo a partir de uma frase, gerado
-por código em cinco motores: Three.js + 3DGS (cena 3D de gaussian splats), ASCII (a cena redesenhada em caracteres),
-pixel art (skill pixelcore), Combinado (a mesma cena passando por splats, ASCII e pixels) e Sprite stacking (objetos em
-pixel art que giram em falso 3D). O agente escreve a cena olhando fotos dela, o Estúdio confere, renderiza e entrega o
+por código em oito motores: Three.js + 3DGS (cena 3D de gaussian splats), ASCII (a cena redesenhada em caracteres),
+pixel art (skill pixelcore), Combinado (a mesma cena passando por splats, ASCII e pixels), Sprite stacking (objetos em
+pixel art que giram em falso 3D) e três que contam histórias com mapa: Mapa animado, Linha do tempo e Mapa em quadrinhos. O agente escreve a cena olhando fotos dela, o Estúdio confere, renderiza e entrega o
 MP4.
 
 Módulo `video-generativo`, página **Estúdio generativo** em `127.0.0.1:8869`. Antes morava em `generativo/` do
@@ -67,6 +67,9 @@ modulo-generativo/        instalar.sh, desinstalar.sh e testar.sh (o contrato do
 generativo/               o Estúdio: server.mjs, motores, render pelo Chrome, fontes.mjs (downloads), base/, exemplos/ e ui/
   CONTRATO.md             o que a cena.js tem de exportar (3dgs, ascii, misto)
   CONTRATO-PILHA.md       o contrato do motor Sprite stacking
+  CONTRATO-MAPA.md        o contrato do motor Mapa animado (uma história num mapa de satélite)
+  CONTRATO-LINHA.md       o contrato do motor Linha do tempo
+  CONTRATO-ILHA.md        o contrato do motor Mapa em quadrinhos
 ferramentas/checar.sh     a prova: sintaxe, JSONs, versão e testes; termina em "erros: 0"
 tests/                    o contrato com o meu-bot e uma instalação de verdade numa porta livre
 CHANGELOG.md              o que mudou em cada versão
@@ -90,7 +93,9 @@ Como no meu-bot: PR de quem é do repositório entra na `main` sem ninguém aper
 
 ## Licença e terceiros
 
-Código do módulo: [MIT](LICENSE). Nada de terceiros vem no repositório: o `generativo/fontes.mjs` baixa, em versão
+Código do módulo: [MIT](LICENSE). De terceiros, o repositório só traz os dados do mapa
+(`generativo/base/mapa/`: Blue Marble, da NASA, e Natural Earth, os dois em domínio público)
+e a letra Caveat (`generativo/base/fontes/`, SIL OFL 1.1). O `generativo/fontes.mjs` baixa, em versão
 fixa e com a licença junto, [three.js](https://github.com/mrdoob/three.js) 0.187 (MIT, sha256 conferido),
 [Spark](https://github.com/sparkjsdev/spark) 2.4 (MIT, sha256 conferido), a skill
 [pixelcore](https://github.com/xikhar/pixelcore) (MIT, © 2026 Shikhar) e a skill
